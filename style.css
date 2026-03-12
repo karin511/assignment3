@@ -1,0 +1,310 @@
+/*1. CSS VARIABLES & RESET*/
+:root {
+    --theme-dark: #111827;
+    --theme-main: #374151;
+    --theme-light: #6b7280;
+
+    --accent-orange: #ea580c;
+
+    --bg-white: #f3f4f6;
+    --bg-muted: #e5e7eb;
+    --white: #ffffff;
+
+    --text-dark: #1f2937;
+    --text-muted: #4b5563;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color:var(--bg-white);
+    color:var(--text-dark);
+
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+main{
+    flex:1;
+}
+
+/* 2. HEADER & NAVIGASI */
+header {
+    background-color: var(--theme-dark);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed; 
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease; 
+}
+
+header.is-transparent {
+    background-color: transparent;
+    box-shadow: none;
+}
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    width:60px;
+}
+
+.logo h2{
+    color:white;
+}
+
+.logo h2::after{
+    content:'.';
+    color:var(--accent-orange);
+}
+
+/* NAVIGATION */
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:2rem;
+}
+
+nav ul a{
+    text-decoration:none;
+    color:var(--bg-muted);
+    font-weight:600;
+    position:relative;
+}
+
+nav ul a::after{
+    content:'';
+    position:absolute;
+    bottom:-4px;
+    left:0;
+    width:0%;
+    height:3px;
+    background:var(--accent-orange);
+    transition:0.3s;
+}
+
+nav ul a:hover::after{
+    width:100%;
+}
+
+nav ul a:hover{
+    color:white;
+}
+
+/* HERO TEXT */
+.hero-section {
+    height: 510px;   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url("gambar-kost.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+}
+
+.hero-text{
+max-width:600px;
+padding:20px;
+}
+
+.hero-text h1{
+color:white;
+font-size:2.8rem;
+margin-bottom:10px;
+}
+
+.hero-text span{
+color:var(--accent-orange);
+}
+
+.hero-text p{
+color:#e5e7eb;
+font-size:1.1rem;
+}
+
+
+/* LIST KOST */
+.kost-list-section{
+    padding:6rem 5%;
+}
+
+.kost-list-section h2{
+    text-align:center;
+    margin-bottom:3rem;
+}
+
+.kost-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:2rem;
+}
+
+.kost-card{
+    background:white;
+    padding:2rem;
+    border-radius:20px;
+    border-left:6px solid var(--theme-main);
+    transition:
+    0.3s;
+}
+.kost-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:12px;
+    margin-bottom:1rem;
+}
+
+.kost-card:hover img {
+    transform: scale(1.05);
+}
+
+.kost-card:hover{
+    transform:translateY(-8px);
+    border-left-color:var(--accent-orange);
+}
+
+.kost-card strong{
+    color:var(--accent-orange);
+}
+
+/* CONTACT */
+.contact-section{
+    padding:6rem 5%;
+    background:white;
+}
+
+.contact-section h2{
+    text-align:center;
+    margin-bottom:2rem;
+}
+
+form{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+}
+
+input,textarea{
+    padding:1rem;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    padding:1rem;
+    border:none;
+    background:var(--theme-dark);
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:var(--accent-orange);
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:2rem;
+    background:var(--theme-dark);
+    color:white;
+}
+/* AREA KOST CARD */
+
+.area-card{
+    background: #fff7ed;
+    padding: 2rem;
+    border-radius: 18px;
+    text-align: center;
+    border-top: 6px solid var(--accent-orange);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.area-card:hover{
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+.area-card h3{
+    color: var(--theme-dark);
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.area-card p{
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* MEDIA QUERIES*/
+@media (max-width: 768px) {
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    nav ul a {
+        font-size: 0.9rem;
+    }
+
+    .hero-section {
+        height: 100vh; 
+        flex-direction: column;
+        text-align: center;
+        background-attachment: scroll; 
+        padding: 3rem 2rem;
+    }
+
+    .hero-text {
+        max-width: 90%;
+        padding: 1rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem; 
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+    }
+
+    .kost-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .area-card {
+        padding: 1.5rem;
+        font-size: 0.95rem;
+    }
+
+    footer {
+        text-align: center;
+        padding: 2rem 1rem;
+    }
+}
